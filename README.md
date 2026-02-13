@@ -1,16 +1,56 @@
-# React + Vite
+# 💬 Real-Time Chat Application (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive real-time chat interface built with **React**, **Tailwind CSS**, and **STOMP/WebSockets**. This application allows users to join a global room and communicate instantly.
 
-Currently, two official plugins are available:
+## 🚀 Features
+* **Real-Time Messaging**: Instant message delivery using WebSockets.
+* **Auto-Scroll**: Automatically scrolls to the latest message.
+* **Join Notifications**: Notifies everyone when a new user enters the chat.
+* **Responsive Design**: Fully mobile-friendly UI built with Tailwind CSS.
+* **Enter to Send**: Support for keyboard shortcuts for a better UX.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🛠️ Tech Stack
+* **Framework**: React.js (Vite)
+* **Styling**: Tailwind CSS
+* **Communication**: 
+  * `sockjs-client`: For stable persistent connections.
+  * `stompjs`: For messaging protocol over WebSockets.
 
-## React Compiler
+## 🏁 Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Prerequisites
+1. Ensure you have [Node.js](https://nodejs.org/) installed.
+2. The **Java Spring Boot Backend** for this project must be running on `http://localhost:8080`.
 
-## Expanding the ESLint configuration
+### Installation
+1. Clone the repository:
+   ```bash
+   git clone <your-repo-link>
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2. Navigate to the folder:
+
+Bash
+cd <folder-name>
+
+3. Install dependencies:
+
+npm install
+
+4. Fix for Vite "Global" error (if not already in your config):
+
+ensure vite.config.js includes the define: { global: 'window' } setting.
+
+5. Running the App
+npm run dev
+Open http://localhost:5173 in your browser.
+
+📡 Backend Connection
+This frontend is configured to connect to:
+
+Endpoint: http://localhost:8080/ws-chat
+
+Topic: /topic/public (Subscription)
+
+Destination: /app/chat.sendMessage (Publishing)
+
+Developed by Sumit Burnwal
